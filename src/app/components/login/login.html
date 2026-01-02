@@ -1,0 +1,52 @@
+<section>
+    <div class="container my-4">
+        <h2 class="text-capitalize fw-bold text-primary text-center">Login Now</h2>
+        <form action="" class="w-75 mx-auto" [formGroup]="loginForm">
+
+            <div class="mb-3">
+                <label for="userEmail" class="form-label">Email</label>
+                <input type="email" class="form-control" id="userEmail" formControlName="email">
+
+                <!-- validation email  -->
+                @if (loginForm.get('email')?.errors && loginForm.get('email')?.touched) {
+
+                @if (loginForm.get('email')?.getError('required')) {
+                <div class="alert alert-warning" role="alert">
+                    email is required
+                </div>
+
+                }
+                @if (loginForm.get('email')?.getError('email')) {
+                <div class="alert alert-warning" role="alert">
+                    Invalid Email
+                </div>
+
+                }
+                }
+            </div>
+            <div class="mb-3">
+                <label for="userPassword" class="form-label">Password</label>
+                <input type="password" class="form-control" id="userPassword" formControlName="password">
+
+                <!-- validation password  -->
+                @if (loginForm.get('password')?.errors && loginForm.get('password')?.touched) {
+
+                @if (loginForm.get('password')?.getError('required')) {
+                <div class="alert alert-warning" role="alert">
+                    password is required
+                </div>
+
+                }
+                @if (loginForm.get('password')?.getError('pattern')) {
+                <div class="alert alert-warning" role="alert">
+                    Invalid password
+                </div>
+
+                }
+                }
+            </div>
+
+            <button type="submit" class="btn btn-primary" (click)="login()">Login</button>
+        </form>
+    </div>
+</section>

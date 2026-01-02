@@ -1,0 +1,126 @@
+<section>
+    <div class="container my-4">
+        <h2 class="text-capitalize fw-bold text-primary text-center">register Now</h2>
+        <form action="" class="w-75 mx-auto" [formGroup]="registerForm">
+            <div class="mb-3">
+                <label for="userName" class="form-label">Name</label>
+                <input type="text" class="form-control" id="userName" aria-describedby="emailHelp"
+                    formControlName="name">
+
+                <!-- validation name  -->
+                @if (registerForm.get('name')?.errors && registerForm.get('name')?.touched) {
+
+                @if (registerForm.get('name')?.getError('required')) {
+                <div class="alert alert-warning" role="alert">
+                    Name is required
+                </div>
+
+                }
+                @if (registerForm.get('name')?.getError('minlength')) {
+                <div class="alert alert-warning" role="alert">
+                    At least 3 char
+                </div>
+
+                }
+                @if (registerForm.get('name')?.getError('maxlength')) {
+                <div class="alert alert-warning" role="alert">
+                    Max length 20 char
+                </div>
+
+                }
+                }
+            </div>
+            <div class="mb-3">
+                <label for="userEmail" class="form-label">Email</label>
+                <input type="email" class="form-control" id="userEmail" formControlName="email">
+
+                <!-- validation email  -->
+                @if (registerForm.get('email')?.errors && registerForm.get('email')?.touched) {
+
+                @if (registerForm.get('email')?.getError('required')) {
+                <div class="alert alert-warning" role="alert">
+                    email is required
+                </div>
+
+                }
+                @if (registerForm.get('email')?.getError('email')) {
+                <div class="alert alert-warning" role="alert">
+                    Invalid Email
+                </div>
+
+                }
+                }
+            </div>
+            <div class="mb-3">
+                <label for="userPassword" class="form-label">Password</label>
+                <input type="password" class="form-control" id="userPassword" formControlName="password">
+
+                <!-- validation password  -->
+                @if (registerForm.get('password')?.errors && registerForm.get('password')?.touched) {
+
+                @if (registerForm.get('password')?.getError('required')) {
+                <div class="alert alert-warning" role="alert">
+                    password is required
+                </div>
+
+                }
+                @if (registerForm.get('password')?.getError('pattern')) {
+                <div class="alert alert-warning" role="alert">
+                    Invalid password
+                </div>
+
+                }
+                }
+            </div>
+            <div class="mb-3">
+                <label for="userAge" class="form-label">Age</label>
+                <input type="text" class="form-control" id="userAge" formControlName="age">
+
+                <!-- validation age  -->
+                @if (registerForm.get('age')?.errors && registerForm.get('age')?.touched) {
+
+                @if (registerForm.get('age')?.getError('required')) {
+                <div class="alert alert-warning" role="alert">
+                    age is required
+                </div>
+
+                }
+                @if (registerForm.get('age')?.getError('max')) {
+                <div class="alert alert-warning" role="alert">
+                    Age max is 40
+                </div>
+
+                }
+                @if (registerForm.get('age')?.getError('min')) {
+                <div class="alert alert-warning" role="alert">
+                    Age min is 15
+                </div>
+
+                }
+                }
+            </div>
+            <div class="mb-3">
+                <label for="userPhone" class="form-label">Phone</label>
+                <input type="tel" class="form-control" id="userPhone" formControlName="phone">
+
+                <!-- validation phone  -->
+                @if (registerForm.get('phone')?.errors && registerForm.get('phone')?.touched) {
+
+                @if (registerForm.get('phone')?.getError('required')) {
+                <div class="alert alert-warning" role="alert">
+                    phone is required
+                </div>
+
+                }
+                @if (registerForm.get('phone')?.getError('pattern')) {
+                <div class="alert alert-warning" role="alert">
+                    Invalid phone
+                </div>
+
+                }
+                }
+            </div>
+            <button type="submit" class="btn btn-primary" (click)="register()">Register</button>
+        </form>
+    </div>
+</section>

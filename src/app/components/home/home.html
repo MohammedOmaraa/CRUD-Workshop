@@ -1,0 +1,104 @@
+<section>
+    <div class="container my-5">
+
+        <button class="bg-success btn d-block mx-auto mb-4" data-bs-toggle="modal" data-bs-target="#exampleModal">Add
+            Note</button>
+
+
+
+        <input type="text" name="userSearch" class="form-control mb-2" [(ngModel)]="userSearch">
+        <div class="row g-4">
+
+            @for (note of userNote() | filterNote:userSearch; track note._id) {
+            <div class="col-md-3">
+                <div class="note border p-2 rounded-3">
+                    <h2>{{note.title}}</h2>
+                    <p>{{note.content}}</p>
+
+                    <div class="action">
+                        <button type="submit" class="btn btn-outline-warning me-2" data-bs-toggle="modal"
+                            data-bs-target="#updateModal" (click)="showUpdatanleNote(note)">Update</button>
+                        <button type="submit" class="btn btn-outline-danger"
+                            (click)="onDeleteNote(note._id)">Delete</button>
+                    </div>
+                </div>
+
+            </div>
+            }
+
+        </div>
+    </div>
+</section>
+
+
+
+
+<!-- Modal Add Note -->
+<div class="modal fade" id="exampleModal" tabindex="-1" aria-labelledby="exampleModalLabel" aria-hidden="true">
+    <div class="modal-dialog">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h1 class="modal-title fs-5" id="exampleModalLabel">Add Note</h1>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <div class="modal-body">
+                <form [formGroup]="addNoteForm">
+                    <div class="mb-3">
+                        <label for="noteTitle" class="form-label">Title</label>
+                        <input type="text" class="form-control" id="noteTitle" formControlName="title">
+                    </div>
+                    <div class="mb-3">
+                        <label for="noteContent" class="form-label">Content</label>
+                        <input type="text" class="form-control" id="noteContent" formControlName="content">
+                    </div>
+
+
+
+                    <div class="modal-footer">
+                        <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
+                        <button type="button" class="btn btn-success" (click)="onAddNote()">Add</button>
+                    </div>
+
+                </form>
+            </div>
+
+        </div>
+    </div>
+</div>
+
+
+<!-- Modal Update Note -->
+<div class="modal fade" id="updateModal" tabindex="-1" aria-labelledby="updateModalLabel" aria-hidden="true">
+    <div class="modal-dialog">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h1 class="modal-title fs-5" id="updateModalLabel">Update Note</h1>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <div class="modal-body">
+                <form [formGroup]="updateNoteForm">
+
+
+
+                    <div class="mb-3">
+                        <label for="noteTitle" class="form-label">Title</label>
+                        <input type="text" class="form-control" id="noteTitle" formControlName="title">
+                    </div>
+                    <div class="mb-3">
+                        <label for="noteContent" class="form-label">Content</label>
+                        <input type="text" class="form-control" id="noteContent" formControlName="content">
+                    </div>
+
+
+
+                    <div class="modal-footer">
+                        <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
+                        <button type="button" class="btn btn-warning" (click)="onUpdateNote()">Update</button>
+                    </div>
+
+                </form>
+            </div>
+
+        </div>
+    </div>
+</div>
